@@ -83,6 +83,7 @@ var API = request.API
 export default {
   data() {
     return {
+      isLogin: false,
       user: {},
       stats: {},
       identityMap: {
@@ -91,12 +92,9 @@ export default {
       }
     }
   },
-  computed: {
-    isLogin() {
-      return !!uni.getStorageSync('token')
-    }
-  },
   onShow() {
+    // 每次页面显示时从 storage 同步登录状态，解决 computed + uni.getStorageSync 非响应式问题
+    this.isLogin = !!uni.getStorageSync('token')
     if (this.isLogin) this.loadUserInfo()
   },
   methods: {
@@ -118,6 +116,7 @@ export default {
     logout() {
       uni.removeStorageSync('token')
       uni.removeStorageSync('userId')
+      this.isLogin = false
       this.user = {}
       uni.showToast({ title: '已退出', icon: 'none' })
     }

@@ -5,6 +5,7 @@ import com.example.common.Result;
 import com.example.dto.LoginDTO;
 import com.example.dto.RegisterDTO;
 import com.example.dto.SmsSendDTO;
+import com.example.dto.WechatLoginDTO;
 import com.example.service.SmsService;
 import com.example.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -34,6 +35,11 @@ public class AuthController {
     public Result<?> sendRegisterSms(@Valid @RequestBody SmsSendDTO dto) {
         String code = smsService.sendRegisterSms(dto.getPhone());
         return Result.success("验证码已发送");
+    }
+
+    @PostMapping("/wechat-login")
+    public Result<?> wechatLogin(@Valid @RequestBody WechatLoginDTO dto) {
+        return userService.wechatLogin(dto);
     }
 
     @GetMapping("/userInfo")

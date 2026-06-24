@@ -225,6 +225,7 @@ var API = request.API;
 var _default = {
   data: function data() {
     return {
+      isLogin: false,
       user: {},
       stats: {},
       identityMap: {
@@ -236,12 +237,9 @@ var _default = {
       }
     };
   },
-  computed: {
-    isLogin: function isLogin() {
-      return !!uni.getStorageSync('token');
-    }
-  },
   onShow: function onShow() {
+    // 每次页面显示时从 storage 同步登录状态，解决 computed + uni.getStorageSync 非响应式问题
+    this.isLogin = !!uni.getStorageSync('token');
     if (this.isLogin) this.loadUserInfo();
   },
   methods: {
@@ -275,6 +273,7 @@ var _default = {
     logout: function logout() {
       uni.removeStorageSync('token');
       uni.removeStorageSync('userId');
+      this.isLogin = false;
       this.user = {};
       uni.showToast({
         title: '已退出',

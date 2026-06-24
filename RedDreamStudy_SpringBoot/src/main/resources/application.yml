@@ -64,6 +64,11 @@ aliyun:
     access-key-secret: your-access-key-secret
     bucket-name: reddreamstudy
 
+wechat:
+  miniapp:
+    app-id: wxcb948e1a1874ecea
+    app-secret: fb2a8b9fb9605e8a559641454c44fef4
+
 logging:
   level:
     com.example: debug

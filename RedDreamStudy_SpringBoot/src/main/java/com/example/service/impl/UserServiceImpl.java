@@ -10,11 +10,19 @@ import com.example.entity.User;
 import com.example.mapper.UserMapper;
 import com.example.service.SmsService;
 import com.example.service.UserService;
+import cn.hutool.crypto.Mode;
+import cn.hutool.crypto.Padding;
+import cn.hutool.crypto.symmetric.AES;
+import cn.hutool.http.HttpUtil;
+import com.alibaba.fastjson.JSON;
+import com.alibaba.fastjson.JSONObject;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
 
+import java.nio.charset.StandardCharsets;
 import java.util.*;
 
 @Service
@@ -26,6 +34,10 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
     private JwtUtils jwtUtils;
     @Autowired
     private SmsService smsService;
+    @Value("${wechat.miniapp.app-id}")
+    private String appId;
+    @Value("${wechat.miniapp.app-secret}")
+    private String appSecret;
 
     @Override
     public Result<?> login(LoginDTO dto) {
@@ -119,5 +131,67 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
     public Result<?> deleteUser(Long id) {
         removeById(id);
         return Result.success("删除成功");
+    }
+
+    @Override
+    public Result<?> wechatLogin(WechatLoginDTO dto) {
+        // 1. 用 code 换取 openId 和 sessionKey
+        String url = String.format(
+            "https://api.weixin.qq.com/sns/jscode2session?appid=%s&secret=%s&js_code=%s&grant_type=authorization_code",
+            appId, appSecret, dto.getCode());
+        String respStr = HttpUtil.get(url);
+        JSONObject wxResp = JSON.parseObject(respStr);
+        if (wxResp.containsKey("errcode") && wxResp.getInteger("errcode") != 0) {
+            return Result.error("微信登录失败: " + wxResp.getString("errmsg"));
+        }
+        String openId = wxResp.getString("openid");
+        String sessionKey = wxResp.getString("session_key");
+
+        // 2. 解密手机号
+        String phone = null;
+        if (StringUtils.hasText(dto.getEncryptedData()) && StringUtils.hasText(dto.getIv())) {
+            try {
+                phone = decryptPhone(dto.getEncryptedData(), sessionKey, dto.getIv());
+            } catch (Exception e) {
+                return Result.error("手机号解密失败");
+            }
+        }
+
+        // 3. 按手机号查找或创建用户
+        User user = null;
+        if (StringUtils.hasText(phone)) {
+            user = baseMapper.selectByPhone(phone);
+        }
+        if (user == null) {
+            user = new User();
+            user.setUsername(phone != null ? phone : ("wx_" + openId.substring(0, Math.min(16, openId.length()))));
+            user.setPassword("");
+            user.setPhone(phone);
+            user.setNickname("微信用户");
+            user.setIdentityType("PERSONAL");
+            user.setLoginPort("MINI_PC");
+            save(user);
+        }
+
+        // 4. 生成 JWT 并返回
+        String token = jwtUtils.generateToken(user.getUsername(), user.getId(), user.getIdentityType());
+        Map<String, Object> map = new HashMap<>();
+        map.put("token", token);
+        map.put("userId", user.getId());
+        map.put("username", user.getUsername());
+        map.put("role", user.getIdentityType());
+        map.put("nickname", user.getNickname());
+        return Result.success("登录成功", map);
+    }
+
+    /** 微信加密数据解密：AES-128-CBC */
+    private String decryptPhone(String encryptedData, String sessionKey, String iv) {
+        byte[] keyBytes = Base64.getDecoder().decode(sessionKey);
+        byte[] ivBytes = Base64.getDecoder().decode(iv);
+        AES aes = new AES(Mode.CBC, Padding.PKCS5Padding, keyBytes, ivBytes);
+        byte[] decrypted = aes.decrypt(Base64.getDecoder().decode(encryptedData));
+        String json = new String(decrypted, StandardCharsets.UTF_8);
+        JSONObject obj = JSON.parseObject(json);
+        return obj.getString("phoneNumber");
     }
 }

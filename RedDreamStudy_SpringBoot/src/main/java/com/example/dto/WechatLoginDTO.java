@@ -8,13 +8,15 @@ public class WechatLoginDTO {
     @NotBlank(message = "code不能为空")
     private String code;
 
-    /**
-     * 微信昵称（可选，前端 getUserInfo 可能返回默认值）
-     */
+    /** 微信手机号加密数据（getPhoneNumber 回调返回） */
+    private String encryptedData;
+
+    /** 微信手机号加密偏移向量（getPhoneNumber 回调返回） */
+    private String iv;
+
+    /** 用户昵称（前端通过 getUserProfile/open-type=getUserInfo 获取） */
     private String nickname;
 
-    /**
-     * 微信头像 URL（可选）
-     */
+    /** 用户头像 URL（前端通过 getUserProfile/open-type=getUserInfo 获取） */
     private String avatarUrl;
 }

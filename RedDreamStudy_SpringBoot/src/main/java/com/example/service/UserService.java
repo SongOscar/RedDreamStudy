@@ -8,6 +8,7 @@ import com.example.entity.User;
 public interface UserService extends IService<User> {
     Result<?> login(LoginDTO loginDTO);
     Result<?> register(RegisterDTO registerDTO);
+    Result<?> wechatLogin(WechatLoginDTO dto);
     Result<?> getUserInfo(Long userId);
     Result<?> updateUser(User user);
     Result<?> pageQuery(PageQueryDTO dto);
