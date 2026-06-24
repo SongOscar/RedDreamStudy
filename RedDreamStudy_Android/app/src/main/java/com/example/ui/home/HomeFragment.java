@@ -29,6 +29,7 @@ import com.example.adapter.BannerAdapter;
 import com.example.adapter.SiteAdapter;
 import com.example.api.ApiClient;
 import com.example.model.RedSite;
+import com.example.ui.MoreActivity;
 import com.example.ui.cert.CertificateActivity;
 import com.example.ui.collect.CollectActivity;
 import com.example.ui.creative.CreativeActivity;
@@ -126,41 +127,33 @@ public class HomeFragment extends Fragment {
     }
 
     private void setupShortcutGrid(View view) {
-        // 1. 红色场馆
         view.findViewById(R.id.grid_red_site).setOnClickListener(v ->
             startActivity(new Intent(getActivity(), SiteListActivity.class)));
 
-        // 2. 精彩路线
         view.findViewById(R.id.grid_route).setOnClickListener(v ->
             startActivity(new Intent(getActivity(), RouteListActivity.class)));
 
-        // 3. 红色文创
         view.findViewById(R.id.grid_creative).setOnClickListener(v ->
             startActivity(new Intent(getActivity(), CreativeActivity.class)));
 
-        // 4. 研学感悟
         view.findViewById(R.id.grid_diary).setOnClickListener(v ->
             startActivity(new Intent(getActivity(), DiaryListActivity.class)));
 
-        // 5. 研学答题
         view.findViewById(R.id.grid_quiz).setOnClickListener(v ->
             startActivity(new Intent(getActivity(), QuizActivity.class)));
 
-        // 6. 立即预约
         view.findViewById(R.id.grid_order).setOnClickListener(v ->
             startActivity(new Intent(getActivity(), OrderActivity.class)));
 
-        // 7. 我的证书
         view.findViewById(R.id.grid_certificate).setOnClickListener(v ->
             startActivity(new Intent(getActivity(), CertificateActivity.class)));
 
-        // 8. 我的收藏
         view.findViewById(R.id.grid_collect).setOnClickListener(v ->
             startActivity(new Intent(getActivity(), CollectActivity.class)));
 
-        // 9. 更多
+        // 更多 → MoreActivity
         view.findViewById(R.id.grid_more).setOnClickListener(v ->
-            Toast.makeText(getContext(), "更多功能开发中", Toast.LENGTH_SHORT).show());
+            startActivity(new Intent(getActivity(), MoreActivity.class)));
     }
 
     private void showLoading() {

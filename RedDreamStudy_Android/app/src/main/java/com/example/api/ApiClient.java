@@ -304,6 +304,21 @@ public class ApiClient {
         return gson.fromJson(resp.body().string(), ApiResponse.class);
     }
 
+    public ApiResponse<?> updateMyInfoFull(String nickname, String phone, String profession,
+            String organization, String address, String wechatId, String qqNumber, String email) throws IOException {
+        Map<String, String> map = new java.util.HashMap<>();
+        map.put("nickname", nickname);
+        if (phone != null && !phone.isEmpty()) map.put("phone", phone);
+        if (profession != null) map.put("profession", profession);
+        if (organization != null) map.put("organization", organization);
+        if (address != null) map.put("address", address);
+        if (wechatId != null) map.put("wechatId", wechatId);
+        if (qqNumber != null) map.put("qqNumber", qqNumber);
+        if (email != null) map.put("email", email);
+        Response resp = client.newCall(buildPut("/api/my/info", gson.toJson(map))).execute();
+        return gson.fromJson(resp.body().string(), ApiResponse.class);
+    }
+
     // ==================== Helpers ====================
     private <T> List<T> extractPaginated(String body, Class<T> clazz) {
         try {

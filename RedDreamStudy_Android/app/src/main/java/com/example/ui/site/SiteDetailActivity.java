@@ -1,7 +1,9 @@
 package com.example.ui.site;
 
 import android.app.DatePickerDialog;
+import android.app.ProgressDialog;
 import android.os.Bundle;
+import android.os.Handler;
 import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -10,6 +12,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.example.api.ApiClient;
 import com.example.model.ApiResponse;
 import com.example.model.RedSite;
+import com.example.utils.TokenManager;
 import com.example.R;
 import java.util.Calendar;
 import java.util.Locale;
@@ -20,6 +23,7 @@ public class SiteDetailActivity extends AppCompatActivity {
     private Button btnBook, btnCollect;
     private RedSite currentSite;
     private boolean isCollected = false;
+    private Long collectId = null;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -38,16 +42,109 @@ public class SiteDetailActivity extends AppCompatActivity {
         btnCollect = findViewById(R.id.btnCollect);
 
         btnBook.setOnClickListener(v -> showDatePicker());
-        btnCollect.setOnClickListener(v -> {
-            isCollected = !isCollected;
-            btnCollect.setBackgroundResource(isCollected
-                ? android.R.drawable.btn_star_big_on
-                : android.R.drawable.btn_star_big_off);
-            Toast.makeText(this, isCollected ? "已收藏" : "已取消收藏", Toast.LENGTH_SHORT).show();
-        });
+        btnCollect.setOnClickListener(v -> toggleCollect());
 
         Long siteId = getIntent().getLongExtra("siteId", 0);
-        if (siteId > 0) loadSite(siteId);
+        if (siteId > 0) {
+            loadSite(siteId);
+            checkCollectStatus(siteId);
+        }
+    }
+
+    private void checkCollectStatus(Long siteId) {
+        new Thread(() -> {
+            try {
+                ApiClient api = ApiClient.getInstance();
+                String token = TokenManager.get().getToken();
+                if (token != null) api.setToken(token);
+                Map<String, Object> result = api.checkCollect(siteId);
+                runOnUiThread(() -> {
+                    if (result != null) {
+                        Boolean collected = (Boolean) result.get("collected");
+                        if (collected != null && collected) {
+                            isCollected = true;
+                            Object cid = result.get("collectId");
+                            if (cid instanceof Number) {
+                                collectId = ((Number) cid).longValue();
+                            }
+                        }
+                        updateCollectUI();
+                    }
+                });
+            } catch (Exception e) {
+                // silently fail, user can still toggle
+            }
+        }).start();
+    }
+
+    private void toggleCollect() {
+        if (isCollected) {
+            cancelCollect();
+        } else {
+            addCollect();
+        }
+    }
+
+    private void addCollect() {
+        new Thread(() -> {
+            try {
+                ApiClient api = ApiClient.getInstance();
+                String token = TokenManager.get().getToken();
+                if (token != null) api.setToken(token);
+                ApiResponse<Map<String, Object>> r = api.addCollect(currentSite.getId());
+                runOnUiThread(() -> {
+                    if (r.isSuccess()) {
+                        isCollected = true;
+                        Map<String, Object> data = r.getData();
+                        if (data != null && data.get("id") instanceof Number) {
+                            collectId = ((Number) data.get("id")).longValue();
+                        }
+                        updateCollectUI();
+                        Toast.makeText(this, "收藏成功", Toast.LENGTH_SHORT).show();
+                    } else {
+                        Toast.makeText(this, r.getMessage() != null ? r.getMessage() : "收藏失败", Toast.LENGTH_SHORT).show();
+                    }
+                });
+            } catch (Exception e) {
+                runOnUiThread(() -> Toast.makeText(this, "网络错误: " + e.getMessage(), Toast.LENGTH_SHORT).show());
+            }
+        }).start();
+    }
+
+    private void cancelCollect() {
+        if (collectId == null) {
+            // fallback: just toggle UI
+            isCollected = false;
+            updateCollectUI();
+            Toast.makeText(this, "已取消收藏", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        new Thread(() -> {
+            try {
+                ApiClient api = ApiClient.getInstance();
+                String token = TokenManager.get().getToken();
+                if (token != null) api.setToken(token);
+                ApiResponse<?> r = api.cancelCollect(collectId);
+                runOnUiThread(() -> {
+                    if (r.isSuccess()) {
+                        isCollected = false;
+                        collectId = null;
+                        updateCollectUI();
+                        Toast.makeText(this, "已取消收藏", Toast.LENGTH_SHORT).show();
+                    } else {
+                        Toast.makeText(this, r.getMessage() != null ? r.getMessage() : "取消收藏失败", Toast.LENGTH_SHORT).show();
+                    }
+                });
+            } catch (Exception e) {
+                runOnUiThread(() -> Toast.makeText(this, "网络错误: " + e.getMessage(), Toast.LENGTH_SHORT).show());
+            }
+        }).start();
+    }
+
+    private void updateCollectUI() {
+        btnCollect.setBackgroundResource(isCollected
+                ? android.R.drawable.btn_star_big_on
+                : android.R.drawable.btn_star_big_off);
     }
 
     private void showDatePicker() {
@@ -63,8 +160,38 @@ public class SiteDetailActivity extends AppCompatActivity {
             .setTitle("选择支付方式")
             .setItems(new String[]{"微信支付", "支付宝"}, (dialog, which) -> {
                 String payMethod = which == 0 ? "WECHAT" : "ALIPAY";
-                doBook(visitDate, payMethod);
+                String payMethodName = which == 0 ? "微信支付" : "支付宝";
+                showPayConfirmDialog(visitDate, payMethod, payMethodName);
             })
+            .show();
+    }
+
+    private void showPayConfirmDialog(String visitDate, String payMethod, String payMethodName) {
+        String siteName = currentSite != null && currentSite.getSiteName() != null ? currentSite.getSiteName() : "场馆";
+        double price = currentSite != null && currentSite.getTicketPrice() != null ? currentSite.getTicketPrice() : 0;
+        String amount = price > 0 ? String.format("¥%.2f", price) : "免费";
+
+        String orderInfo = "场馆：" + siteName + "
+日期：" + visitDate + "
+金额：" + amount + "
+支付方式：" + payMethodName;
+
+        new AlertDialog.Builder(this)
+            .setTitle("确认支付")
+            .setMessage(orderInfo)
+            .setPositiveButton("确认支付", (dialog, which) -> {
+                // Show progress dialog
+                ProgressDialog pd = new ProgressDialog(this);
+                pd.setMessage("支付处理中...");
+                pd.setCancelable(false);
+                pd.show();
+
+                new Handler().postDelayed(() -> {
+                    pd.dismiss();
+                    doBook(visitDate, payMethod);
+                }, 1500);
+            })
+            .setNegativeButton("取消", null)
             .show();
     }
 
@@ -73,13 +200,32 @@ public class SiteDetailActivity extends AppCompatActivity {
         btnBook.setText("预约中...");
         new Thread(() -> {
             try {
-                ApiResponse<Map<String, Object>> r = ApiClient.getInstance()
-                    .createOrder(currentSite.getId(), "TICKET", visitDate, payMethod, null);
+                ApiClient api = ApiClient.getInstance();
+                String token = TokenManager.get().getToken();
+                if (token != null) api.setToken(token);
+
+                ApiResponse<Map<String, Object>> r = api.createOrder(currentSite.getId(), "TICKET", visitDate, payMethod, null);
+                final boolean[] paid = {false};
+                if (r.isSuccess()) {
+                    Map<String, Object> data = r.getData();
+                    if (data != null && data.get("id") instanceof Number) {
+                        Long orderId = ((Number) data.get("id")).longValue();
+                        try {
+                            ApiResponse<?> payR = api.payOrder(orderId);
+                            paid[0] = payR.isSuccess();
+                        } catch (Exception e2) {
+                            e2.printStackTrace();
+                        }
+                    }
+                }
+                final boolean success = paid[0];
                 runOnUiThread(() -> {
                     btnBook.setEnabled(true);
                     btnBook.setText("预约参观");
-                    if (r.getCode() == 200) {
-                        Toast.makeText(this, "预约成功！", Toast.LENGTH_SHORT).show();
+                    if (success) {
+                        Toast.makeText(this, "预约成功！支付已完成", Toast.LENGTH_SHORT).show();
+                    } else if (r.isSuccess()) {
+                        Toast.makeText(this, "预约成功！请尽快完成支付", Toast.LENGTH_SHORT).show();
                     } else {
                         Toast.makeText(this, r.getMessage() != null ? r.getMessage() : "预约失败", Toast.LENGTH_SHORT).show();
                     }

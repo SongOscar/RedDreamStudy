@@ -10,6 +10,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.R;
 import com.example.api.ApiClient;
+import com.example.utils.TokenManager;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -39,7 +40,10 @@ public class OrderListActivity extends AppCompatActivity {
         showLoading();
         new Thread(() -> {
             try {
-                List<Map<String, Object>> data = ApiClient.getInstance().getMyOrders(1, 20);
+                ApiClient api = ApiClient.getInstance();
+                String token = TokenManager.get().getToken();
+                if (token != null) api.setToken(token);
+                List<Map<String, Object>> data = api.getMyOrders(1, 20);
                 runOnUiThread(() -> {
                     dataList.clear();
                     if (data != null && !data.isEmpty()) {

@@ -21,11 +21,13 @@
         android:clickable="true"
         android:focusable="true"
         android:foreground="?attr/selectableItemBackground">
-        <View
+        <ImageView
+            android:id="@+id/ivAvatar"
             android:layout_width="@dimen/icon_large"
             android:layout_height="@dimen/icon_large"
-            android:background="@android:drawable/ic_menu_gallery"
-            android:backgroundTint="@color/white"
+            android:src="@android:drawable/ic_menu_gallery"
+            android:tint="@color/white"
+            android:scaleType="centerCrop"
             android:layout_marginBottom="@dimen/spacing_md" />
         <TextView
             android:id="@+id/tvNickname"

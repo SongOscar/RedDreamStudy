@@ -36,7 +36,7 @@
 
                     <TextView
                         style="@style/SectionTitle"
-                        android:text="个人信息"
+                        android:text="基本信息"
                         android:paddingLeft="0dp" />
 
                     <EditText
@@ -53,6 +53,59 @@
                         android:hint="手机号"
                         android:singleLine="true"
                         android:inputType="phone"
+                        android:layout_marginBottom="@dimen/spacing_lg" />
+
+                    <EditText
+                        android:id="@+id/etEmail"
+                        style="@style/InputField"
+                        android:hint="邮箱"
+                        android:singleLine="true"
+                        android:inputType="textEmailAddress"
+                        android:layout_marginBottom="@dimen/spacing_xl" />
+
+                    <TextView
+                        style="@style/SectionTitle"
+                        android:text="详细信息"
+                        android:paddingLeft="0dp" />
+
+                    <EditText
+                        android:id="@+id/etProfession"
+                        style="@style/InputField"
+                        android:hint="职业"
+                        android:singleLine="true"
+                        android:inputType="text"
+                        android:layout_marginBottom="@dimen/spacing_lg" />
+
+                    <EditText
+                        android:id="@+id/etOrganization"
+                        style="@style/InputField"
+                        android:hint="单位"
+                        android:singleLine="true"
+                        android:inputType="text"
+                        android:layout_marginBottom="@dimen/spacing_lg" />
+
+                    <EditText
+                        android:id="@+id/etAddress"
+                        style="@style/InputField"
+                        android:hint="家庭住址"
+                        android:singleLine="true"
+                        android:inputType="textPostalAddress"
+                        android:layout_marginBottom="@dimen/spacing_lg" />
+
+                    <EditText
+                        android:id="@+id/etWechatId"
+                        style="@style/InputField"
+                        android:hint="微信号"
+                        android:singleLine="true"
+                        android:inputType="text"
+                        android:layout_marginBottom="@dimen/spacing_lg" />
+
+                    <EditText
+                        android:id="@+id/etQqNumber"
+                        style="@style/InputField"
+                        android:hint="QQ号"
+                        android:singleLine="true"
+                        android:inputType="number"
                         android:layout_marginBottom="@dimen/spacing_xl" />
 
                     <Button

@@ -44,5 +44,7 @@
         <activity android:name="com.example.ui.bulletin.BulletinActivity" />
         <activity android:name="com.example.ui.site.SiteListActivity" />
         <activity android:name="com.example.ui.quiz.QuizActivity" />
+        <activity android:name="com.example.ui.MoreActivity" />
+        <activity android:name="com.example.ui.mine.CheckinListActivity" />
     </application>
 </manifest>

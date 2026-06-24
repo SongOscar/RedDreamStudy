@@ -5,6 +5,7 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -17,6 +18,9 @@ import com.example.api.ApiClient;
 import com.example.model.User;
 import com.example.utils.TokenManager;
 
+import java.util.List;
+import java.util.Map;
+
 public class MineFragment extends Fragment {
     private TextView tvNickname;
     private TextView tvPhone;
@@ -24,6 +28,7 @@ public class MineFragment extends Fragment {
     private TextView tvStatCollect;
     private TextView tvStatCheckin;
     private TextView tvStatCert;
+    private ImageView ivAvatar;
 
     @Nullable
     @Override
@@ -42,12 +47,14 @@ public class MineFragment extends Fragment {
         tvStatCollect = view.findViewById(R.id.tvStatCollect);
         tvStatCheckin = view.findViewById(R.id.tvStatCheckin);
         tvStatCert = view.findViewById(R.id.tvStatCert);
+        ivAvatar = view.findViewById(R.id.ivAvatar);
 
         // 点击头像/昵称区域跳转编辑资料页
         view.findViewById(R.id.layoutProfile).setOnClickListener(v ->
             startActivity(new Intent(getActivity(), com.example.ui.EditProfileActivity.class)));
 
         loadUserInfo();
+        loadStatistics();
 
         // 统计行点击事件
         view.findViewById(R.id.statOrder).setOnClickListener(v ->
@@ -55,7 +62,7 @@ public class MineFragment extends Fragment {
         view.findViewById(R.id.statCollect).setOnClickListener(v ->
             startActivity(new Intent(getActivity(), com.example.ui.collect.CollectActivity.class)));
         view.findViewById(R.id.statCheckin).setOnClickListener(v ->
-            Toast.makeText(getActivity(), "功能开发中", Toast.LENGTH_SHORT).show());
+            startActivity(new Intent(getActivity(), CheckinListActivity.class)));
         view.findViewById(R.id.statCert).setOnClickListener(v ->
             startActivity(new Intent(getActivity(), com.example.ui.cert.CertificateActivity.class)));
 
@@ -63,9 +70,9 @@ public class MineFragment extends Fragment {
         view.findViewById(R.id.btnOrders).setOnClickListener(v ->
             startActivity(new Intent(getActivity(), com.example.ui.order.OrderListActivity.class)));
         view.findViewById(R.id.btnCheckin).setOnClickListener(v ->
-            Toast.makeText(getActivity(), "功能开发中", Toast.LENGTH_SHORT).show());
+            startActivity(new Intent(getActivity(), CheckinListActivity.class)));
         view.findViewById(R.id.btnQuiz).setOnClickListener(v ->
-            Toast.makeText(getActivity(), "功能开发中", Toast.LENGTH_SHORT).show());
+            startActivity(new Intent(getActivity(), com.example.ui.quiz.QuizActivity.class)));
         view.findViewById(R.id.btnRoutes).setOnClickListener(v ->
             startActivity(new Intent(getActivity(), com.example.ui.route.RouteListActivity.class)));
 
@@ -106,6 +113,10 @@ public class MineFragment extends Fragment {
                     if (user != null) {
                         tvNickname.setText(user.getNickname() != null ? user.getNickname() : user.getUsername());
                         tvPhone.setText(user.getPhone() != null ? user.getPhone() : "未绑定");
+                        // 头像处理：非空时尝试显示
+                        if (user.getAvatar() != null && !user.getAvatar().isEmpty()) {
+                            ivAvatar.setImageResource(android.R.drawable.ic_menu_camera);
+                        }
                     }
                 });
             } catch (Exception e) {
@@ -114,6 +125,48 @@ public class MineFragment extends Fragment {
                     tvNickname.setText("用户");
                     tvPhone.setText("未登录");
                 });
+            }
+        }).start();
+    }
+
+    private void loadStatistics() {
+        new Thread(() -> {
+            try {
+                ApiClient api = ApiClient.getInstance();
+                String token = TokenManager.get().getToken();
+                if (token != null) api.setToken(token);
+
+                int orderCount = 0, collectCount = 0, checkinCount = 0, certCount = 0;
+                try {
+                    List<Map<String, Object>> orders = api.getMyOrders(1, 1);
+                    if (orders != null) orderCount = orders.size();
+                } catch (Exception ignored) {}
+                try {
+                    List<Map<String, Object>> collects = api.getMyCollects(1, 1);
+                    if (collects != null) collectCount = collects.size();
+                } catch (Exception ignored) {}
+                try {
+                    List<Map<String, Object>> checkins = api.getCheckinRecords();
+                    if (checkins != null) checkinCount = checkins.size();
+                } catch (Exception ignored) {}
+                try {
+                    certCount = api.getMyCertificates() != null ? api.getMyCertificates().size() : 0;
+                } catch (Exception ignored) {}
+
+                final int fOrder = orderCount;
+                final int fCollect = collectCount;
+                final int fCheckin = checkinCount;
+                final int fCert = certCount;
+
+                if (getActivity() == null) return;
+                getActivity().runOnUiThread(() -> {
+                    tvStatOrder.setText(String.valueOf(fOrder));
+                    tvStatCollect.setText(String.valueOf(fCollect));
+                    tvStatCheckin.setText(String.valueOf(fCheckin));
+                    tvStatCert.setText(String.valueOf(fCert));
+                });
+            } catch (Exception e) {
+                e.printStackTrace();
             }
         }).start();
     }
