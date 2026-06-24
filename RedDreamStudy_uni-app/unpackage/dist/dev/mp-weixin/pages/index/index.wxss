@@ -1,0 +1,28 @@
+
+.banner.data-v-57280228 { width: 100%; height: 320rpx;
+}
+.banner-img.data-v-57280228 { width: 100%; height: 100%;
+}
+.quick-entry.data-v-57280228 { display: flex; padding: 24rpx; background: #fff;
+}
+.entry-item.data-v-57280228 { flex: 1; display: flex; flex-direction: column; align-items: center;
+}
+.entry-icon.data-v-57280228 { font-size: 48rpx;
+}
+.entry-text.data-v-57280228 { font-size: 24rpx; color: #333; margin-top: 8rpx;
+}
+.section-title.data-v-57280228 { padding: 24rpx 24rpx 12rpx; font-size: 32rpx; font-weight: bold; color: #333;
+}
+.site-list.data-v-57280228 { padding: 0 24rpx;
+}
+.site-card.data-v-57280228 { background: #fff; border-radius: 12rpx; padding: 24rpx; margin-bottom: 16rpx; box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.06);
+}
+.site-name.data-v-57280228 { display: block; font-size: 30rpx; font-weight: bold; color: #333;
+}
+.site-category.data-v-57280228 { display: block; font-size: 24rpx; color: #C62828; margin-top: 6rpx;
+}
+.site-tag.data-v-57280228 { display: block; font-size: 22rpx; color: #FF9800; margin-top: 4rpx;
+}
+.site-addr.data-v-57280228 { display: block; font-size: 24rpx; color: #999; margin-top: 4rpx; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+

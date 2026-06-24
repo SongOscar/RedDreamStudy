@@ -1,0 +1,20 @@
+
+.container.data-v-802e0a44 { display: flex; justify-content: center; align-items: center; height: 100vh; padding: 48rpx;
+}
+.card.data-v-802e0a44 { width: 100%; background: #fff; border-radius: 24rpx; padding: 48rpx; box-shadow: 0 4rpx 20rpx rgba(0,0,0,0.08); text-align: center;
+}
+.app-name.data-v-802e0a44 { font-size: 48rpx; font-weight: bold; color: #C62828; display: block;
+}
+.slogan.data-v-802e0a44 { font-size: 28rpx; color: #999; display: block; margin-top: 8rpx; margin-bottom: 48rpx;
+}
+.input.data-v-802e0a44 { border: 1rpx solid #e0e0e0; border-radius: 8rpx; padding: 24rpx; margin-bottom: 20rpx; font-size: 28rpx; text-align: left;
+}
+.login-btn.data-v-802e0a44 { width: 100%; background: #C62828; border-radius: 48rpx;
+}
+.wx-only.data-v-802e0a44 { display: flex; flex-direction: column; align-items: center;
+}
+.wx-tip.data-v-802e0a44 { font-size: 28rpx; color: #666; margin-bottom: 32rpx; display: block;
+}
+.wx-btn.data-v-802e0a44 { width: 100%; background: #07C160; color: #fff; border-radius: 48rpx; font-size: 30rpx;
+}
+

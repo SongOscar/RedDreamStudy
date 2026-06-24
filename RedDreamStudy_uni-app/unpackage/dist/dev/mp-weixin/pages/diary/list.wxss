@@ -1,0 +1,28 @@
+
+.container.data-v-467818ba { padding: 24rpx 24rpx 120rpx;
+}
+.diary-card.data-v-467818ba { background: #fff; border-radius: 12rpx; padding: 24rpx; margin-bottom: 20rpx;
+}
+.header.data-v-467818ba { display: flex; justify-content: space-between; margin-bottom: 12rpx;
+}
+.nickname.data-v-467818ba { font-size: 28rpx; color: #C62828; font-weight: bold;
+}
+.time.data-v-467818ba { font-size: 22rpx; color: #999;
+}
+.content.data-v-467818ba { font-size: 28rpx; color: #333; line-height: 1.8; display: block;
+}
+.images.data-v-467818ba { display: flex; flex-wrap: wrap; gap: 10rpx; margin-top: 16rpx;
+}
+.diary-img.data-v-467818ba { width: 160rpx; height: 160rpx; border-radius: 8rpx;
+}
+.actions.data-v-467818ba { margin-top: 16rpx; display: flex;
+}
+.like-btn.data-v-467818ba { font-size: 28rpx;
+}
+.empty.data-v-467818ba { text-align: center; padding: 100rpx 0; color: #999;
+}
+.fab.data-v-467818ba { position: fixed; right: 40rpx; bottom: 120rpx; width: 100rpx; height: 100rpx; background: #C62828; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 4rpx 16rpx rgba(198,40,40,0.4); z-index: 100;
+}
+.fab-icon.data-v-467818ba { font-size: 48rpx; color: #fff; line-height: 1;
+}
+

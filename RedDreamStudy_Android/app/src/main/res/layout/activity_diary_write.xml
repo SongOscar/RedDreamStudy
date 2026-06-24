@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/bg_gray">
+
+    <FrameLayout style="@style/HeaderBar">
+        <TextView
+            style="@style/HeaderTitle"
+            android:text="发布感悟" />
+    </FrameLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:padding="@dimen/spacing_md">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <androidx.cardview.widget.CardView
+                style="@style/CardItem"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/spacing_md">
+
+                    <TextView
+                        style="@style/SectionTitle"
+                        android:text="分享你的研学感悟" />
+
+                    <EditText
+                        android:id="@+id/et_content"
+                        style="@style/InputField"
+                        android:layout_marginTop="@dimen/spacing_md"
+                        android:minHeight="240dp"
+                        android:gravity="top"
+                        android:hint="在这里写下你的感悟..."
+                        android:inputType="textMultiLine"
+                        android:textSize="@dimen/text_body" />
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <Button
+                android:id="@+id/btn_submit"
+                style="@style/PrimaryButton"
+                android:text="发布" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

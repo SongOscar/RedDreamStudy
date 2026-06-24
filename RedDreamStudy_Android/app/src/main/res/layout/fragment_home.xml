@@ -1,0 +1,466 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_gray">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <!-- 标题栏 -->
+        <FrameLayout
+            style="@style/HeaderBar">
+            <TextView
+                style="@style/HeaderTitle"
+                android:text="薪火赓续" />
+        </FrameLayout>
+
+        <!-- 加载进度 -->
+        <ProgressBar
+            android:id="@+id/progressBar"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="3dp"
+            android:indeterminate="true"
+            android:visibility="gone"
+            android:progressTint="@color/red_primary" />
+
+        <!-- 可刷新区域包裹整体滚动内容 -->
+        <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+            android:id="@+id/swipeRefresh"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <androidx.core.widget.NestedScrollView
+                android:id="@+id/nestedScrollView"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:fillViewport="true"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <!-- 轮播Banner区域 -->
+                    <androidx.viewpager2.widget.ViewPager2
+                        android:id="@+id/viewPagerBanner"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/banner_height"
+                        android:layout_marginBottom="@dimen/spacing_md" />
+
+                    <!-- 轮播指示器 -->
+                    <LinearLayout
+                        android:id="@+id/indicatorContainer"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:orientation="horizontal"
+                        android:paddingBottom="@dimen/spacing_sm" />
+
+                    <!-- 九宫格快捷功能入口 -->
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="@dimen/spacing_md"
+                        android:layout_marginBottom="@dimen/spacing_md"
+                        app:cardCornerRadius="@dimen/card_radius"
+                        app:cardElevation="@dimen/card_elevation"
+                        app:cardBackgroundColor="@color/white">
+
+                        <GridLayout
+                            android:id="@+id/gridShortcut"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:columnCount="3"
+                            android:padding="@dimen/spacing_sm">
+
+                            <!-- 第1行：红色场馆、精彩路线、红色文创 -->
+                            <LinearLayout
+                                android:id="@+id/grid_red_site"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_columnWeight="1"
+                                android:gravity="center"
+                                android:orientation="vertical"
+                                android:paddingTop="@dimen/spacing_md"
+                                android:paddingBottom="@dimen/spacing_sm"
+                                android:clickable="true"
+                                android:focusable="true"
+                                android:background="?attr/selectableItemBackground">
+
+                                <FrameLayout
+                                    android:layout_width="@dimen/grid_icon_size"
+                                    android:layout_height="@dimen/grid_icon_size"
+                                    android:background="@drawable/bg_red_circle">
+
+                                    <ImageView
+                                        android:layout_width="match_parent"
+                                        android:layout_height="match_parent"
+                                        android:layout_gravity="center"
+                                        android:padding="@dimen/grid_icon_padding"
+                                        android:src="@android:drawable/ic_menu_compass"
+                                        android:tint="@color/white" />
+                                </FrameLayout>
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="@dimen/spacing_sm"
+                                    android:text="@string/grid_red_site"
+                                    android:textColor="@color/text_primary"
+                                    android:textSize="@dimen/text_caption" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:id="@+id/grid_route"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_columnWeight="1"
+                                android:gravity="center"
+                                android:orientation="vertical"
+                                android:paddingTop="@dimen/spacing_md"
+                                android:paddingBottom="@dimen/spacing_sm"
+                                android:clickable="true"
+                                android:focusable="true"
+                                android:background="?attr/selectableItemBackground">
+
+                                <FrameLayout
+                                    android:layout_width="@dimen/grid_icon_size"
+                                    android:layout_height="@dimen/grid_icon_size"
+                                    android:background="@drawable/bg_red_circle">
+
+                                    <ImageView
+                                        android:layout_width="match_parent"
+                                        android:layout_height="match_parent"
+                                        android:layout_gravity="center"
+                                        android:padding="@dimen/grid_icon_padding"
+                                        android:src="@android:drawable/ic_menu_mapmode"
+                                        android:tint="@color/white" />
+                                </FrameLayout>
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="@dimen/spacing_sm"
+                                    android:text="@string/grid_route"
+                                    android:textColor="@color/text_primary"
+                                    android:textSize="@dimen/text_caption" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:id="@+id/grid_creative"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_columnWeight="1"
+                                android:gravity="center"
+                                android:orientation="vertical"
+                                android:paddingTop="@dimen/spacing_md"
+                                android:paddingBottom="@dimen/spacing_sm"
+                                android:clickable="true"
+                                android:focusable="true"
+                                android:background="?attr/selectableItemBackground">
+
+                                <FrameLayout
+                                    android:layout_width="@dimen/grid_icon_size"
+                                    android:layout_height="@dimen/grid_icon_size"
+                                    android:background="@drawable/bg_red_circle">
+
+                                    <ImageView
+                                        android:layout_width="match_parent"
+                                        android:layout_height="match_parent"
+                                        android:layout_gravity="center"
+                                        android:padding="@dimen/grid_icon_padding"
+                                        android:src="@android:drawable/ic_menu_gallery"
+                                        android:tint="@color/white" />
+                                </FrameLayout>
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="@dimen/spacing_sm"
+                                    android:text="@string/grid_creative"
+                                    android:textColor="@color/text_primary"
+                                    android:textSize="@dimen/text_caption" />
+                            </LinearLayout>
+
+                            <!-- 第2行：研学感悟、研学答题、立即预约 -->
+                            <LinearLayout
+                                android:id="@+id/grid_diary"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_columnWeight="1"
+                                android:gravity="center"
+                                android:orientation="vertical"
+                                android:paddingTop="@dimen/spacing_sm"
+                                android:paddingBottom="@dimen/spacing_sm"
+                                android:clickable="true"
+                                android:focusable="true"
+                                android:background="?attr/selectableItemBackground">
+
+                                <FrameLayout
+                                    android:layout_width="@dimen/grid_icon_size"
+                                    android:layout_height="@dimen/grid_icon_size"
+                                    android:background="@drawable/bg_red_circle">
+
+                                    <ImageView
+                                        android:layout_width="match_parent"
+                                        android:layout_height="match_parent"
+                                        android:layout_gravity="center"
+                                        android:padding="@dimen/grid_icon_padding"
+                                        android:src="@android:drawable/ic_menu_edit"
+                                        android:tint="@color/white" />
+                                </FrameLayout>
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="@dimen/spacing_sm"
+                                    android:text="@string/grid_diary"
+                                    android:textColor="@color/text_primary"
+                                    android:textSize="@dimen/text_caption" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:id="@+id/grid_quiz"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_columnWeight="1"
+                                android:gravity="center"
+                                android:orientation="vertical"
+                                android:paddingTop="@dimen/spacing_sm"
+                                android:paddingBottom="@dimen/spacing_sm"
+                                android:clickable="true"
+                                android:focusable="true"
+                                android:background="?attr/selectableItemBackground">
+
+                                <FrameLayout
+                                    android:layout_width="@dimen/grid_icon_size"
+                                    android:layout_height="@dimen/grid_icon_size"
+                                    android:background="@drawable/bg_red_circle">
+
+                                    <ImageView
+                                        android:layout_width="match_parent"
+                                        android:layout_height="match_parent"
+                                        android:layout_gravity="center"
+                                        android:padding="@dimen/grid_icon_padding"
+                                        android:src="@android:drawable/ic_menu_help"
+                                        android:tint="@color/white" />
+                                </FrameLayout>
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="@dimen/spacing_sm"
+                                    android:text="@string/grid_quiz"
+                                    android:textColor="@color/text_primary"
+                                    android:textSize="@dimen/text_caption" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:id="@+id/grid_order"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_columnWeight="1"
+                                android:gravity="center"
+                                android:orientation="vertical"
+                                android:paddingTop="@dimen/spacing_sm"
+                                android:paddingBottom="@dimen/spacing_sm"
+                                android:clickable="true"
+                                android:focusable="true"
+                                android:background="?attr/selectableItemBackground">
+
+                                <FrameLayout
+                                    android:layout_width="@dimen/grid_icon_size"
+                                    android:layout_height="@dimen/grid_icon_size"
+                                    android:background="@drawable/bg_red_circle">
+
+                                    <ImageView
+                                        android:layout_width="match_parent"
+                                        android:layout_height="match_parent"
+                                        android:layout_gravity="center"
+                                        android:padding="@dimen/grid_icon_padding"
+                                        android:src="@android:drawable/ic_menu_today"
+                                        android:tint="@color/white" />
+                                </FrameLayout>
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="@dimen/spacing_sm"
+                                    android:text="@string/grid_order"
+                                    android:textColor="@color/text_primary"
+                                    android:textSize="@dimen/text_caption" />
+                            </LinearLayout>
+
+                            <!-- 第3行：我的证书、我的收藏、更多 -->
+                            <LinearLayout
+                                android:id="@+id/grid_certificate"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_columnWeight="1"
+                                android:gravity="center"
+                                android:orientation="vertical"
+                                android:paddingTop="@dimen/spacing_sm"
+                                android:paddingBottom="@dimen/spacing_md"
+                                android:clickable="true"
+                                android:focusable="true"
+                                android:background="?attr/selectableItemBackground">
+
+                                <FrameLayout
+                                    android:layout_width="@dimen/grid_icon_size"
+                                    android:layout_height="@dimen/grid_icon_size"
+                                    android:background="@drawable/bg_red_circle">
+
+                                    <ImageView
+                                        android:layout_width="match_parent"
+                                        android:layout_height="match_parent"
+                                        android:layout_gravity="center"
+                                        android:padding="@dimen/grid_icon_padding"
+                                        android:src="@android:drawable/btn_star"
+                                        android:tint="@color/white" />
+                                </FrameLayout>
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="@dimen/spacing_sm"
+                                    android:text="@string/grid_cert"
+                                    android:textColor="@color/text_primary"
+                                    android:textSize="@dimen/text_caption" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:id="@+id/grid_collect"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_columnWeight="1"
+                                android:gravity="center"
+                                android:orientation="vertical"
+                                android:paddingTop="@dimen/spacing_sm"
+                                android:paddingBottom="@dimen/spacing_md"
+                                android:clickable="true"
+                                android:focusable="true"
+                                android:background="?attr/selectableItemBackground">
+
+                                <FrameLayout
+                                    android:layout_width="@dimen/grid_icon_size"
+                                    android:layout_height="@dimen/grid_icon_size"
+                                    android:background="@drawable/bg_red_circle">
+
+                                    <ImageView
+                                        android:layout_width="match_parent"
+                                        android:layout_height="match_parent"
+                                        android:layout_gravity="center"
+                                        android:padding="@dimen/grid_icon_padding"
+                                        android:src="@android:drawable/ic_menu_save"
+                                        android:tint="@color/white" />
+                                </FrameLayout>
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="@dimen/spacing_sm"
+                                    android:text="@string/grid_collect"
+                                    android:textColor="@color/text_primary"
+                                    android:textSize="@dimen/text_caption" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:id="@+id/grid_more"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_columnWeight="1"
+                                android:gravity="center"
+                                android:orientation="vertical"
+                                android:paddingTop="@dimen/spacing_sm"
+                                android:paddingBottom="@dimen/spacing_md"
+                                android:clickable="true"
+                                android:focusable="true"
+                                android:background="?attr/selectableItemBackground">
+
+                                <FrameLayout
+                                    android:layout_width="@dimen/grid_icon_size"
+                                    android:layout_height="@dimen/grid_icon_size"
+                                    android:background="@drawable/bg_red_circle">
+
+                                    <ImageView
+                                        android:layout_width="match_parent"
+                                        android:layout_height="match_parent"
+                                        android:layout_gravity="center"
+                                        android:padding="@dimen/grid_icon_padding"
+                                        android:src="@android:drawable/ic_menu_more"
+                                        android:tint="@color/white" />
+                                </FrameLayout>
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="@dimen/spacing_sm"
+                                    android:text="@string/grid_more"
+                                    android:textColor="@color/text_primary"
+                                    android:textSize="@dimen/text_caption" />
+                            </LinearLayout>
+
+                        </GridLayout>
+                    </androidx.cardview.widget.CardView>
+
+                    <!-- 热门推荐标题 -->
+                    <TextView
+                        style="@style/SectionTitle"
+                        android:text="@string/hot_sites_title"
+                        android:paddingBottom="@dimen/spacing_md" />
+
+                    <!-- 场馆列表（禁用嵌套滚动，作为整体滚动一部分） -->
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/recyclerView"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:paddingHorizontal="@dimen/spacing_md"
+                        android:clipToPadding="false"
+                        android:nestedScrollingEnabled="false" />
+
+                    <!-- 空状态 -->
+                    <TextView
+                        android:id="@+id/tvEmpty"
+                        android:layout_width="match_parent"
+                        android:layout_height="200dp"
+                        android:gravity="center"
+                        android:text="@string/empty_data"
+                        android:textColor="@color/text_hint"
+                        android:textSize="@dimen/text_body"
+                        android:visibility="gone" />
+
+                    <!-- 错误提示 -->
+                    <TextView
+                        android:id="@+id/tvError"
+                        android:layout_width="match_parent"
+                        android:layout_height="200dp"
+                        android:gravity="center"
+                        android:text="@string/load_failed"
+                        android:textColor="@color/error"
+                        android:textSize="@dimen/text_body"
+                        android:visibility="gone" />
+                </LinearLayout>
+            </androidx.core.widget.NestedScrollView>
+        </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+    </LinearLayout>
+
+    <!-- FAB打卡按钮（浮动在右下角） -->
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fabCheckin"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_margin="@dimen/spacing_lg"
+        android:contentDescription="研学打卡"
+        android:src="@android:drawable/ic_menu_edit"
+        android:tint="@color/white"
+        app:backgroundTint="@color/red_primary" />
+</FrameLayout>

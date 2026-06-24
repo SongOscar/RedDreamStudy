@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+
+    <application
+        android:allowBackup="true"
+        android:label="薪火赓续"
+        android:theme="@style/Theme.RedDreamStudy"
+        android:usesCleartextTraffic="true">
+
+        <activity android:name="com.example.ui.LoginActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity android:name="com.example.ui.RegisterActivity" />
+        <activity android:name="com.example.ui.EditProfileActivity" />
+        <activity android:name="com.example.MainActivity" />
+        <activity android:name="com.example.ui.site.SiteDetailActivity" />
+        <activity android:name="com.example.ui.recommend.RecommendActivity" />
+        <activity android:name="com.example.ui.home.HistoryActivity" />
+        <activity android:name="com.example.OrderActivity" />
+        <activity android:name="com.example.MineActivity" />
+
+        <!-- 列表页 -->
+        <activity android:name="com.example.ui.order.OrderListActivity" />
+        <activity android:name="com.example.ui.route.RouteListActivity" />
+        <activity android:name="com.example.ui.route.RouteDetailActivity" />
+        <activity android:name="com.example.ui.diary.DiaryListActivity" />
+        <activity android:name="com.example.ui.diary.DiaryWriteActivity" />
+        <activity android:name="com.example.ui.creative.CreativeActivity" />
+        <activity android:name="com.example.ui.collect.CollectActivity" />
+        <activity android:name="com.example.ui.cert.CertificateActivity" />
+        <activity android:name="com.example.ui.notice.NoticeActivity" />
+        <activity android:name="com.example.ui.bulletin.BulletinActivity" />
+        <activity android:name="com.example.ui.site.SiteListActivity" />
+        <activity android:name="com.example.ui.quiz.QuizActivity" />
+    </application>
+</manifest>

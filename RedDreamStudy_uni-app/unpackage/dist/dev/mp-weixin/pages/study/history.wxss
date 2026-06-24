@@ -1,0 +1,10 @@
+
+.card.data-v-3cedc8b6 { background: #fff; border-radius: 12rpx; padding: 24rpx; margin: 16rpx 24rpx; box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.06);
+}
+.title.data-v-3cedc8b6 { font-size: 30rpx; font-weight: bold; color: #333; display: block;
+}
+.cat.data-v-3cedc8b6 { font-size: 24rpx; color: #C62828; margin-top: 6rpx; display: block;
+}
+.preview.data-v-3cedc8b6 { font-size: 26rpx; color: #666; margin-top: 10rpx; display: block; line-height: 1.6;
+}
+

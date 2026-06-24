@@ -1,0 +1,14 @@
+
+.container.data-v-4f224584 { padding: 24rpx;
+}
+.collect-card.data-v-4f224584 { background: #fff; border-radius: 12rpx; padding: 24rpx; margin-bottom: 16rpx; display: flex; align-items: center; justify-content: space-between;
+}
+.name.data-v-4f224584 { font-size: 28rpx; font-weight: bold; color: #333; flex: 1;
+}
+.time.data-v-4f224584 { font-size: 22rpx; color: #999; margin-right: 16rpx;
+}
+.cancel.data-v-4f224584 { font-size: 24rpx; color: #C62828;
+}
+.empty.data-v-4f224584 { text-align: center; padding: 100rpx 0; color: #999;
+}
+

@@ -1,0 +1,20 @@
+
+.container.data-v-554d6b9e { padding: 24rpx;
+}
+.cert-card.data-v-554d6b9e { background: linear-gradient(135deg, #FFF8E1, #FFECB3); border-radius: 12rpx; padding: 24rpx; margin-bottom: 20rpx; display: flex; align-items: center; gap: 16rpx;
+}
+.cert-icon.data-v-554d6b9e { font-size: 60rpx;
+}
+.info.data-v-554d6b9e { flex: 1;
+}
+.cert-type.data-v-554d6b9e { font-size: 30rpx; font-weight: bold; color: #C62828; display: block;
+}
+.cert-no.data-v-554d6b9e { font-size: 24rpx; color: #666; margin-top: 4rpx; display: block;
+}
+.cert-time.data-v-554d6b9e { font-size: 22rpx; color: #999; margin-top: 4rpx; display: block;
+}
+.view-btn.data-v-554d6b9e { background: #C62828; color: #fff; border: none;
+}
+.empty.data-v-554d6b9e { text-align: center; padding: 100rpx 0; color: #999;
+}
+

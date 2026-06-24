@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 间距 -->
+    <dimen name="spacing_xxs">2dp</dimen>
+    <dimen name="spacing_xs">4dp</dimen>
+    <dimen name="spacing_sm">8dp</dimen>
+    <dimen name="spacing_md">12dp</dimen>
+    <dimen name="spacing_lg">16dp</dimen>
+    <dimen name="spacing_xl">24dp</dimen>
+    <dimen name="spacing_xxl">32dp</dimen>
+
+    <!-- 文字大小 -->
+    <dimen name="text_title_large">22sp</dimen>
+    <dimen name="text_title">18sp</dimen>
+    <dimen name="text_subtitle">16sp</dimen>
+    <dimen name="text_body">14sp</dimen>
+    <dimen name="text_caption">12sp</dimen>
+    <dimen name="text_small">11sp</dimen>
+
+    <!-- 组件高度 -->
+    <dimen name="header_height">56dp</dimen>
+    <dimen name="input_height">48dp</dimen>
+    <dimen name="button_height">48dp</dimen>
+    <dimen name="banner_height">200dp</dimen>
+    <dimen name="bottom_bar_height">56dp</dimen>
+
+    <!-- 圆角 -->
+    <dimen name="card_radius">8dp</dimen>
+    <dimen name="input_radius">4dp</dimen>
+
+    <!-- 卡片阴影 -->
+    <dimen name="card_elevation">2dp</dimen>
+
+    <!-- 图标大小 -->
+    <dimen name="icon_small">16dp</dimen>
+    <dimen name="icon_md">24dp</dimen>
+    <dimen name="icon_large">48dp</dimen>
+
+    <!-- 九宫格图标 -->
+    <dimen name="grid_icon_size">52dp</dimen>
+    <dimen name="grid_icon_padding">13dp</dimen>
+</resources>

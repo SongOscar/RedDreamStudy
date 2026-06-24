@@ -1,0 +1,20 @@
+
+.container.data-v-7be49bdd { padding: 24rpx;
+}
+.route-card.data-v-7be49bdd { background: #fff; border-radius: 12rpx; margin-bottom: 20rpx; overflow: hidden; display: flex;
+}
+.cover.data-v-7be49bdd { width: 200rpx; height: 200rpx; flex-shrink: 0;
+}
+.info.data-v-7be49bdd { flex: 1; padding: 20rpx; display: flex; flex-direction: column; justify-content: space-between;
+}
+.title.data-v-7be49bdd { font-size: 30rpx; font-weight: bold; color: #C62828; display: block;
+}
+.desc.data-v-7be49bdd { font-size: 26rpx; color: #666; display: block; margin-top: 6rpx;
+}
+.meta.data-v-7be49bdd { display: flex; gap: 16rpx; margin-top: 8rpx;
+}
+.meta text.data-v-7be49bdd { font-size: 22rpx; color: #999; background: #F5F5F5; padding: 4rpx 12rpx; border-radius: 4rpx;
+}
+.empty.data-v-7be49bdd { text-align: center; padding: 100rpx 0; color: #999;
+}
+

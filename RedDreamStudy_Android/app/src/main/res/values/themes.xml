@@ -1,0 +1,12 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme (Material Components, aligned with styles.xml) -->
+    <style name="Base.Theme.RedDreamStudy_Android" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <item name="colorPrimary">#C62828</item>
+        <item name="colorPrimaryVariant">#B71C1C</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorSecondary">#FF6F00</item>
+        <item name="android:statusBarColor">#B71C1C</item>
+    </style>
+
+    <style name="Theme.RedDreamStudy_Android" parent="Base.Theme.RedDreamStudy_Android" />
+</resources>

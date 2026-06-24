@@ -1,0 +1,18 @@
+
+.container.data-v-49dd162b { padding: 24rpx;
+}
+.creative-card.data-v-49dd162b { background: #fff; border-radius: 12rpx; margin-bottom: 20rpx; overflow: hidden; display: flex;
+}
+.image.data-v-49dd162b { width: 180rpx; height: 180rpx; flex-shrink: 0;
+}
+.info.data-v-49dd162b { flex: 1; padding: 16rpx; display: flex; flex-direction: column; justify-content: center;
+}
+.title.data-v-49dd162b { font-size: 28rpx; font-weight: bold; color: #C62828; display: block;
+}
+.desc.data-v-49dd162b { font-size: 24rpx; color: #666; margin-top: 6rpx; display: block;
+}
+.author.data-v-49dd162b { font-size: 22rpx; color: #999; margin-top: 6rpx; display: block;
+}
+.empty.data-v-49dd162b { text-align: center; padding: 100rpx 0; color: #999;
+}
+

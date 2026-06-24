@@ -1,0 +1,20 @@
+
+.container.data-v-06390cc7 { padding: 24rpx; text-align: center;
+}
+.stamp-area.data-v-06390cc7 { background: #fff; border-radius: 12rpx; padding: 32rpx; margin-bottom: 24rpx;
+}
+.stamp-title.data-v-06390cc7 { font-size: 32rpx; font-weight: bold; color: #333;
+}
+.stamps.data-v-06390cc7 { display: flex; justify-content: center; margin-top: 24rpx; gap: 16rpx;
+}
+.stamp.data-v-06390cc7 { width: 80rpx; height: 80rpx; border-radius: 50%; background: #eee; display: flex; align-items: center; justify-content: center;
+}
+.stamp.earned.data-v-06390cc7 { background: #C62828;
+}
+.stamp-text.data-v-06390cc7 { font-size: 36rpx; color: #fff;
+}
+.checkin-btn.data-v-06390cc7 { width: 80%; background: #C62828; border-radius: 48rpx;
+}
+.cert-card.data-v-06390cc7 { margin-top: 32rpx; background: #FFF3E0; border-radius: 12rpx; padding: 24rpx;
+}
+

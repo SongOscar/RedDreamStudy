@@ -1,0 +1,14 @@
+
+.container.data-v-5a5aca23 { padding: 24rpx;
+}
+.bulletin-card.data-v-5a5aca23 { background: #fff; border-radius: 12rpx; padding: 24rpx; margin-bottom: 16rpx; border-left: 6rpx solid #C62828;
+}
+.title.data-v-5a5aca23 { font-size: 30rpx; font-weight: bold; color: #333; display: block;
+}
+.time.data-v-5a5aca23 { font-size: 22rpx; color: #999; margin-top: 6rpx; display: block;
+}
+.content.data-v-5a5aca23 { font-size: 26rpx; color: #666; margin-top: 12rpx; line-height: 1.8; display: block;
+}
+.empty.data-v-5a5aca23 { text-align: center; padding: 100rpx 0; color: #999;
+}
+

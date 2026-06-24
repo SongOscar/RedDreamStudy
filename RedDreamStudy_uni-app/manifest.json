@@ -1,0 +1,28 @@
+{
+  "name": "薪火赓续",
+  "appid": "__UNI__XXXXXX",
+  "description": "薪火赓续·红色初心筑梦研学推荐系统",
+  "versionName": "1.0.0",
+  "versionCode": "100",
+  "transformPx": false,
+  "mp-weixin": {
+    "appid": "wx_reddreamstudy",
+    "setting": {
+      "urlCheck": false,
+      "es6": true,
+      "postcss": true
+    },
+    "permission": {
+      "scope.userLocation": {
+        "desc": "用于获取你的位置，推荐就近红色场馆"
+      }
+    },
+    "requiredPrivateInfos": ["getLocation"],
+    "usingComponents": true
+  },
+  "h5": {
+    "router": {
+      "mode": "hash"
+    }
+  }
+}

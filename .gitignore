@@ -1,0 +1,55 @@
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Build outputs
+**/build/
+**/target/
+**/dist/
+**/node_modules/
+
+# Gradle
+.gradle/
+*.iml
+local.properties
+
+# Android
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+.DS_Store
+/captures
+.externalNativeBuild
+.cxx
+
+# Vue / Vite
+RedDreamStudy_Vue/node_modules/
+RedDreamStudy_Vue/dist/
+
+# uni-app
+RedDreamStudy_uni-app/node_modules/
+RedDreamStudy_uni-app/unpackage/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Package locks (optional, uncomment if needed)
+# package-lock.json
+# yarn.lock

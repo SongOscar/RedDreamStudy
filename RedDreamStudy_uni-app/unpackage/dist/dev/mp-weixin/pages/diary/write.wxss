@@ -1,0 +1,12 @@
+
+.container.data-v-99043dac { padding: 24rpx;
+}
+.card.data-v-99043dac { background: #fff; border-radius: 12rpx; padding: 24rpx;
+}
+.textarea.data-v-99043dac { width: 100%; min-height: 300rpx; font-size: 28rpx; line-height: 1.8;
+}
+.count.data-v-99043dac { text-align: right; font-size: 22rpx; color: #999; margin-top: 10rpx;
+}
+.submit-btn.data-v-99043dac { width: 100%; background: #C62828; border-radius: 48rpx; margin-top: 32rpx;
+}
+

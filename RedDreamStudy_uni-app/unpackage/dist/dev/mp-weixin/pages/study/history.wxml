@@ -1,0 +1,1 @@
+<view class="data-v-3cedc8b6"><block wx:for="{{$root.l0}}" wx:for-item="item" wx:for-index="__i0__" wx:key="id"><view class="card data-v-3cedc8b6"><text class="title data-v-3cedc8b6">{{item.$orig.title}}</text><text class="cat data-v-3cedc8b6">{{item.$orig.category}}</text><text class="preview data-v-3cedc8b6">{{item.g0+"..."}}</text></view></block></view>

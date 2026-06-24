@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/red_bg_light"
+    android:orientation="vertical">
+
+    <FrameLayout style="@style/HeaderBar">
+        <TextView
+            style="@style/HeaderTitle"
+            android:text="预约参观" />
+    </FrameLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/spacing_xl">
+
+            <androidx.cardview.widget.CardView
+                style="@style/CardItem"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:elevation="4dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/spacing_xl">
+
+                    <TextView
+                        style="@style/SectionTitle"
+                        android:text="选择场馆"
+                        android:paddingLeft="0dp" />
+
+                    <Spinner
+                        android:id="@+id/spinnerSite"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/input_height"
+                        android:background="@android:drawable/edit_text"
+                        android:layout_marginBottom="@dimen/spacing_xl" />
+
+                    <TextView
+                        style="@style/SectionTitle"
+                        android:text="预约信息"
+                        android:paddingLeft="0dp" />
+
+                    <EditText
+                        android:id="@+id/etDate"
+                        style="@style/InputField"
+                        android:hint="选择参观日期"
+                        android:inputType="date"
+                        android:singleLine="true"
+                        android:focusable="false"
+                        android:clickable="true"
+                        android:layout_marginBottom="@dimen/spacing_lg" />
+
+                    <EditText
+                        android:id="@+id/etPeople"
+                        style="@style/InputField"
+                        android:hint="参观人数"
+                        android:inputType="number"
+                        android:singleLine="true"
+                        android:layout_marginBottom="@dimen/spacing_lg" />
+
+                    <EditText
+                        android:id="@+id/etPhone"
+                        style="@style/InputField"
+                        android:hint="联系电话"
+                        android:inputType="phone"
+                        android:singleLine="true"
+                        android:layout_marginBottom="@dimen/spacing_xl" />
+
+                    <Button
+                        android:id="@+id/btnSubmit"
+                        style="@style/PrimaryButton"
+                        android:text="提交预约" />
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>
